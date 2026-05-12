@@ -14,8 +14,14 @@ export async function registerUser(data) {
   const res = await fetch(`${BASE_URL}/users/register`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(data),
+    body: JSON.stringify({
+      firstname: data.firstname,
+      lastname: data.lastname,
+      email: data.email,
+      password: data.password
+    }),
   });
+
   return res.json();
 }
 
@@ -25,13 +31,15 @@ export async function loginUser(data) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
   });
+
   return res.json();
 }
 
 export async function getProfile(token) {
-  const res = await fetch(`${BASE_URL}/users/profile`, {
+  const res = await fetch(`${BASE_URL}/users/me`, {
     headers: { Authorization: `Bearer ${token}` },
   });
+
   return res.json();
 }
 
@@ -39,6 +47,7 @@ export async function getUserReservations(token) {
   const res = await fetch(`${BASE_URL}/reservations`, {
     headers: { Authorization: `Bearer ${token}` },
   });
+
   return res.json();
 }
 
@@ -47,6 +56,7 @@ export async function reserveBook(bookId, token) {
     method: "POST",
     headers: { Authorization: `Bearer ${token}` },
   });
+
   return res.json();
 }
 
@@ -55,5 +65,6 @@ export async function returnBook(bookId, token) {
     method: "DELETE",
     headers: { Authorization: `Bearer ${token}` },
   });
+
   return res.json();
 }
