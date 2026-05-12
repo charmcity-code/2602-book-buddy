@@ -1,14 +1,24 @@
 import { Link } from "react-router";
+import { useAuth } from "../auth/useAuth";
 
 /** Navbar with site navigation links */
 export default function Navbar() {
+  const { token, logout } = useAuth();
+
   return (
     <header>
-      <p>Book Buddy</p>
+      <Link className="brand" to="/">Book Buddy</Link>
       <nav>
-        <Link to="/activities">Books</Link>
-        <Link to="/login">Login</Link>
-        <Link to="/register">Register</Link>
+        <Link to="/books">Books</Link>
+        <Link to="/account">Account</Link>
+        {token ? (
+          <button onClick={logout}>Logout</button>
+        ) : (
+          <>
+            <Link to="/login">Login</Link>
+            <Link to="/register">Register</Link>
+          </>
+        )}
       </nav>
     </header>
   );

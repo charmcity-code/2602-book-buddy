@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
-import { getBook, deleteBook } from "../api/activities";
-import { useAuth } from "../auth/AuthContext";
+import { getBook, reserveBook } from "../api/books";
+import { useAuth } from "../auth/useAuth";
 
 export default function BookDetails() {
   const { bookId } = useParams();
@@ -26,27 +26,32 @@ export default function BookDetails() {
     fetchBook();
   }, [bookId]);
 
-  async function handleDelete() {
+  async function handleReserve() {
     setError(null);
 
     try {
-      await deleteBook(token, bookId);
-      navigate("/reservations");
+      await reserveBook(token, bookId);
+      navigate("/account");
     } catch (err) {
       setError(err.message);
     }
   }
 
   if (error) return <p role="alert">{error}</p>;
-  if (!activity) return <p>Loading...</p>;
+  if (!book) return <p>Loading...</p>;
 
   return (
-    <section>
+    <section className="book-detail">
+      {book.coverimage && <img src={book.coverimage} alt={book.title} />}
       <h1>{book.title}</h1>
       <p>{book.author}</p>
       <p>{book.description}</p>
 
-      {token && <button onClick={handleDelete}>Reserve Book</button>}
+      {token && (
+        <button disabled={!book.available} onClick={handleReserve}>
+          {book.available ? "Reserve Book" : "Already Reserved"}
+        </button>
+      )}
     </section>
   );
 }

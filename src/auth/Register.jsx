@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
-import { useAuth } from "./AuthContext";
+import { useAuth } from "./useAuth";
 
 /** A form that allows users to register for a new account */
 export default function Register() {
@@ -12,12 +12,14 @@ export default function Register() {
   const tryRegister = async (formData) => {
     setError(null);
 
-    const username = formData.get("username");
+    const firstname = formData.get("firstname");
+    const lastname = formData.get("lastname");
+    const email = formData.get("email");
     const password = formData.get("password");
 
     try {
-      await register({ username, password });
-      navigate("/activities");
+      await register({ firstname, lastname, email, password });
+      navigate("/account");
     } catch (e) {
       setError(e.message);
     }
@@ -29,8 +31,18 @@ export default function Register() {
 
       <form action={tryRegister}>
         <label>
-          Username
-          <input type="text" name="username" required />
+          First name
+          <input type="text" name="firstname" required />
+        </label>
+
+        <label>
+          Last name
+          <input type="text" name="lastname" required />
+        </label>
+
+        <label>
+          Email
+          <input type="email" name="email" required />
         </label>
 
         <label>

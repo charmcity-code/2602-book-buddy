@@ -2,14 +2,24 @@ import { useState, useEffect } from "react";
 import { getBooks } from "../api/books";
 
 import BookList from "./BookList";
-import BookForm from "./BookForm";
 
 export default function BooksPage() {
   const [books, setBooks] = useState([]);
+  const [error, setError] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   const syncBooks = async () => {
-    const data = await getBooks();
-    setBooks(data);
+    setError(null);
+    setLoading(true);
+
+    try {
+      const data = await getBooks();
+      setBooks(data);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => {
@@ -18,9 +28,9 @@ export default function BooksPage() {
 
   return (
     <>
-      <h1>Books</h1>
-      <BookList activities={books} />
-      <BookForm syncActivities={syncBooks} />
+      <h1>Library Catalog</h1>
+      {error && <p role="alert">{error}</p>}
+      {loading ? <p>Loading books...</p> : <BookList books={books} />}
     </>
   );
 }

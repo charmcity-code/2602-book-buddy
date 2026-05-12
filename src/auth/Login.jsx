@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
-import { useAuth } from "./AuthContext";
+import { useAuth } from "./useAuth";
 
 export default function Login() {
   const { login } = useAuth();
@@ -11,12 +11,12 @@ export default function Login() {
   const tryLogin = async (formData) => {
     setError(null);
 
-    const username = formData.get("username");
+    const email = formData.get("email");
     const password = formData.get("password");
 
     try {
-      await login({ username, password });
-      navigate("/activities");
+      await login({ email, password });
+      navigate("/account");
     } catch (e) {
       setError(e.message);
     }
@@ -28,8 +28,8 @@ export default function Login() {
 
       <form action={tryLogin}>
         <label>
-          Username
-          <input type="text" name="username" required />
+          Email
+          <input type="email" name="email" required />
         </label>
 
         <label>
