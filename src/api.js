@@ -64,9 +64,8 @@ export async function reserveBook(bookId, token) {
   return res.json();
 }
 
-
-export async function returnBook(bookId, token) {
-  const res = await fetch(`${BASE_URL}/reservations/${bookId}`, {
+export async function returnBook(reservationId, token) {
+  const res = await fetch(`${BASE_URL}/reservations/${reservationId}`, {
     method: "DELETE",
     headers: { Authorization: `Bearer ${token}` },
   });

@@ -11,25 +11,23 @@ export default function AccountPage() {
     if (!token) return;
 
     getProfile(token).then((data) => {
-      console.log("PROFILE:", data);
       setProfile(data);
     });
 
     getUserReservations(token).then((data) => {
-      console.log("RESERVATIONS:", data);
       setReservations(data);
     });
   }, [token]);
 
-  async function handleReturn(bookId) {
-    const res = await returnBook(bookId, token);
-    if (res.success) {
-      setReservations(reservations.filter((r) => r.id !== bookId));
+  async function handleReturn(reservationId) {
+    const res = await returnBook(reservationId, token);
+
+    if (res.success || res.message === "Reservation deleted successfully") {
+      setReservations(reservations.filter((r) => r.id !== reservationId));
     }
   }
 
   if (!token) return <div>Please log in to view your account.</div>;
-
   if (!profile) return <div>Loading...</div>;
 
   return (
