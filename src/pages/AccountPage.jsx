@@ -22,8 +22,14 @@ export default function AccountPage() {
   async function handleReturn(reservationId) {
     const res = await returnBook(reservationId, token);
 
-    if (res.success || res.message === "Reservation deleted successfully") {
-      setReservations(reservations.filter((r) => r.id !== reservationId));
+    const isSuccess =
+      res.success === true ||
+      res.message === "Reservation deleted successfully" ||
+      res.id ||
+      res.reservationId;
+
+    if (isSuccess) {
+      setReservations((prev) => prev.filter((r) => r.id !== reservationId));
     }
   }
 
