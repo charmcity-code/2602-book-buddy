@@ -7,15 +7,23 @@ export default function BookDetails() {
   const { id } = useParams();
   const { token } = useContext(AuthContext);
   const [book, setBook] = useState(null);
+  const [message, setMessage] = useState("");
 
   useEffect(() => {
     getBook(id).then(setBook);
   }, [id]);
 
   async function handleReserve() {
-    const res = await reserveBook(id, token);
-    if (res.success) {
+    if (!token) return;
+
+    const res = await reserveBook(Number(id), token);
+    console.log("RESERVE RESPONSE:", res);
+
+    if (res.success || res.message === "Book reserved successfully") {
+      setMessage("Book reserved!");
       setBook({ ...book, available: false });
+    } else {
+      setMessage(res.message || "Could not reserve book.");
     }
   }
 
@@ -33,6 +41,8 @@ export default function BookDetails() {
           Reserve
         </button>
       )}
+
+      {message && <p>{message}</p>}
     </div>
   );
 }

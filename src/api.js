@@ -52,13 +52,18 @@ export async function getUserReservations(token) {
 }
 
 export async function reserveBook(bookId, token) {
-  const res = await fetch(`${BASE_URL}/reservations/${bookId}`, {
+  const res = await fetch(`${BASE_URL}/reservations`, {
     method: "POST",
-    headers: { Authorization: `Bearer ${token}` },
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`
+    },
+    body: JSON.stringify({ bookId })
   });
 
   return res.json();
 }
+
 
 export async function returnBook(bookId, token) {
   const res = await fetch(`${BASE_URL}/reservations/${bookId}`, {
