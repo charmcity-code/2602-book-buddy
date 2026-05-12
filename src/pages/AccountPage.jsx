@@ -6,6 +6,7 @@ export default function AccountPage() {
   const { token } = useContext(AuthContext);
   const [profile, setProfile] = useState(null);
   const [reservations, setReservations] = useState([]);
+  const [refresh, setRefresh] = useState(false);
 
   useEffect(() => {
     if (!token) return;
@@ -17,7 +18,7 @@ export default function AccountPage() {
     getUserReservations(token).then((data) => {
       setReservations(data);
     });
-  }, [token]);
+  }, [token, refresh]);
 
   async function handleReturn(reservationId) {
     const res = await returnBook(reservationId, token);
@@ -30,6 +31,7 @@ export default function AccountPage() {
 
     if (isSuccess) {
       setReservations((prev) => prev.filter((r) => r.id !== reservationId));
+      setRefresh((prev) => !prev);
     }
   }
 
