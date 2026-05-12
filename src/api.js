@@ -70,5 +70,7 @@ export async function returnBook(reservationId, token) {
     headers: { Authorization: `Bearer ${token}` },
   });
 
-  return res.json();
+  const text = await res.text();
+  if (!text) return { success: true };
+  return JSON.parse(text);
 }
