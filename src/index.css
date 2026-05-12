@@ -124,3 +124,20 @@ button:hover:not(:disabled) {
   margin-top: 1rem;
   font-size: 1rem;
 }
+
+.view-details-btn {
+  display: inline-block;
+  background: #4C6898;
+  color: #fff;
+  padding: 0.7rem 1.2rem;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  text-align: center;
+  transition: var(--transition);
+  width: 100%;
+}
+
+.view-details-btn:hover {
+  opacity: 0.85;
+  transform: translateY(-0.1rem);
+}
