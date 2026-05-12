@@ -41,3 +41,19 @@ Account Page
  Show name + email if logged in
  Show "please login or register" link if not logged in
  List reserved books with return button
+
+
+
+ Rubric
+
+  Pull request with descriptive commit history
+ All users can see list of books
+ All users can view details of an individual book
+ Users can register for a new account
+ Users can log in to an existing account
+ Logged in user can check out an available book
+ User is prevented from reserving an unavailable book
+ Logged in user can view their profile page
+ Logged in user can see list of books they have reserved
+ Logged in user can return a book they have checked out
+ Pages are routed with React Router 
