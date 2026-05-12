@@ -1,4 +1,4 @@
-const BASE_URL = "https://book-buddy-api-omega.vercel.app";
+const BASE_URL = "https://fsa-book-buddy-b6e748d1380d.herokuapp.com/api";
 
 export async function getBooks() {
   const res = await fetch(`${BASE_URL}/books`);
