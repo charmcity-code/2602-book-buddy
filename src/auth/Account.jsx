@@ -1,16 +1,18 @@
 import { useAuth } from "./AuthContext";
 import { Link } from "react-router";
 import { useEffect } from "react";
+import { returnBook } from "../api/reservations";
 
 export default function Account() {
   const { token, data, account } = useAuth();
-
-    try {
-      await returnBook(token, reservation.id);
-      navigate("/");
-    } catch (e) {
-      setError(e.message);
-    };
+  const tryReturnBook = async (reservationId) => {
+  try {
+    await returnBook(token, reservationId);
+    account(); // refresh the data
+  } catch (e) {
+    console.error(e.message);
+  }
+};
 
   useEffect(() => {
     account();
@@ -45,7 +47,7 @@ export default function Account() {
         {data.reservations.map((reservation) => (
           <li key={reservation.id}>
             {reservation.title}
-            <button>Return Book</button>
+           <button onClick={() => tryReturnBook(reservation.id)}>Return Book</button>
           </li>
         ))}
       </div>
