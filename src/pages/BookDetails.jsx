@@ -17,9 +17,14 @@ export default function BookDetails() {
     if (!token) return;
 
     const res = await reserveBook(Number(id), token);
-    console.log("RESERVE RESPONSE:", res);
 
-    if (res.success || res.message === "Book reserved successfully") {
+    const isSuccess =
+      res.success === true ||
+      res.message === "Book reserved successfully" ||
+      res.bookId ||
+      res.id;
+
+    if (isSuccess) {
       setMessage("Book reserved!");
       setBook({ ...book, available: false });
     } else {
