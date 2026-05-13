@@ -11,7 +11,8 @@ export async function getBooks() {
   if (!response.ok) {
     const result = await response.json();
     throw Error(result.message);
-    const result = await response.json();
-    return result;
   }
+
+  const result = await response.json();
+  return result;
 }
