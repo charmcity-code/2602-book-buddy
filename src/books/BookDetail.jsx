@@ -1,13 +1,12 @@
 
 import { useState, useEffect } from "react";
-import { useParams, useNavigate } from "react-router";
+import { useParams } from "react-router";
 import { getBook } from "../api/books";
 import { useAuth } from "../auth/AuthContext";
 import { reserveBook } from "../api/reservations";
 /** useParams is a hook that looks at the current url and hands back the dynamic parts., this is how *we will be able to identify which book we are on. That will display in the URL. And that is how *we will be able to navigate to a specific book rather than the entire list of activities.
  * */
 export default function BookPage() {
-  const navigate = useNavigate();
   const { id } = useParams();
   const { token } = useAuth();
   const [book, setbook] = useState(null);
@@ -23,7 +22,7 @@ export default function BookPage() {
       await reserveBook(token, bookId);
       syncBook();
     } catch (e) {
-      console.error(e.message);
+      setError(e.message);
     }
   };
 
@@ -32,18 +31,25 @@ export default function BookPage() {
   }, [id]);
 
 
-  return (
-    <>
+return (
+  <>
     {book && (
-    <div>
-    <h1>{book.title}</h1>
-    <p>{book.author}</p>
-    <p>{book.description}</p>
-    <img src={book.coverimage}/>
-    <button onClick={() => tryReserveBook(book.id)}>Reserve Book</button>
-    </div>
-  )}
+      <div>
+        <h1>{book.title}</h1>
+        <p>{book.author}</p>
+        <p>{book.description}</p>
+        <img src={book.coverimage} />
+        {error && <p>{error}</p>}
+        {token && (
+          <button
+            onClick={() => tryReserveBook(book.id)}
+            disabled={!book.available}
+          >
+            Reserve Book
+          </button>
+        )}
+      </div>
+    )}
   </>
-  );
+);
 }
-
