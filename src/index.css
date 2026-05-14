@@ -3,7 +3,8 @@
   --card: #ffffff;
   --text: #1a1a1a;
   --subtle: #6f6f6f;
-  --accent: #0f0f0f;
+  --accent: #4C6898;
+  --accent-dark: #3a5278;
   --radius: 0.5rem;
   --shadow: 0 0.2rem 0.6rem rgba(0,0,0,0.08);
   --transition: 0.2s ease;
@@ -23,14 +24,30 @@ body {
   padding: 2rem;
 }
 
+main {
+  max-width: 60rem;
+  margin: 0 auto;
+}
+
+section {
+  margin-bottom: 3rem;
+}
+
 a {
   color: var(--accent);
   text-decoration: none;
   transition: var(--transition);
+  position: relative;
 }
 
 a:hover {
   opacity: 0.7;
+}
+
+a:focus,
+button:focus {
+  outline: 0.15rem solid var(--accent);
+  outline-offset: 0.15rem;
 }
 
 nav {
@@ -45,6 +62,21 @@ nav {
 nav a {
   margin-left: 1.5rem;
   font-size: 1rem;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.2rem;
+  width: 0%;
+  height: 0.1rem;
+  background: var(--accent);
+  transition: width 0.2s ease;
+}
+
+nav a:hover::after {
+  width: 100%;
 }
 
 h1, h2, h3 {
@@ -69,7 +101,22 @@ button:disabled {
 }
 
 button:hover:not(:disabled) {
-  opacity: 0.85;
+  background: var(--accent-dark);
+}
+
+input, select {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border-radius: var(--radius);
+  border: 0.1rem solid rgba(0,0,0,0.15);
+  background: #fff;
+  font-size: 1rem;
+  transition: var(--transition);
+  margin-bottom: 1rem;
+}
+
+input:focus, select:focus {
+  border-color: var(--accent);
 }
 
 .container {
@@ -99,10 +146,6 @@ button:hover:not(:disabled) {
   transition: var(--transition);
 }
 
-.book-card:hover {
-  transform: translateY(-0.2rem);
-}
-
 .status {
   font-size: 0.9rem;
   color: var(--subtle);
@@ -127,7 +170,7 @@ button:hover:not(:disabled) {
 
 .view-details-btn {
   display: inline-block;
-  background: #4C6898;
+  background: var(--accent);
   color: #fff;
   padding: 0.7rem 1.2rem;
   border-radius: var(--radius);
@@ -138,6 +181,6 @@ button:hover:not(:disabled) {
 }
 
 .view-details-btn:hover {
-  opacity: 0.85;
+  background: var(--accent-dark);
   transform: translateY(-0.1rem);
 }
