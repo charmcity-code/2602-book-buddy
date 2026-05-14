@@ -184,3 +184,40 @@ input:focus, select:focus {
   background: var(--accent-dark);
   transform: translateY(-0.1rem);
 }
+
+.auth-wrapper {
+  background: var(--card);
+  padding: 2rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  max-width: 28rem;
+  margin: 0 auto;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  margin-top: 1rem;
+}
+
+.auth-form label {
+  margin-bottom: 0.3rem;
+  font-size: 0.95rem;
+}
+
+.auth-link {
+  display: block;
+  margin-top: 1.5rem;
+  text-align: center;
+  font-size: 0.95rem;
+  opacity: 0.8;
+}
+
+.auth-link:hover {
+  opacity: 1;
+}
+
+.account-header p {
+  margin-bottom: 0.3rem;
+  color: var(--subtle);
+}
