@@ -17,14 +17,17 @@ useEffect(() => {
   fetchBooks();
 }, []);
 return (
-    <ul>
+    <div className="book-grid">
+{/* switching to div and article for accessibility purposes */}
       {books.map((book) => (
-    <li key={book.id}>
-        <Link to={`/books/${book.id}`}>{book.title}</Link>
-        </li>
-
+    <article key={book.id}>
+    <Link to={`/books/${book.id}`}>{book.title}</Link>
+      <p>{book.author}</p>
+      <p>{book.description}</p>
+      <img src={book.coverimage} alt={book.title} />
+      </article>
       ))}
-    </ul>
+       </div>
   );
 
 }
