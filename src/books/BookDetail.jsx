@@ -1,6 +1,5 @@
-
 import { useState, useEffect } from "react";
-import { useParams } from "react-router";
+import { useParams, Link } from "react-router";
 import { getBook } from "../api/books";
 import { useAuth } from "../auth/AuthContext";
 import { reserveBook } from "../api/reservations";
@@ -30,26 +29,29 @@ export default function BookPage() {
     syncBook();
   }, [id]);
 
-
-return (
-  <>
-    {book && (
-      <div>
-        <h1>{book.title}</h1>
-        <p>{book.author}</p>
-        <p>{book.description}</p>
-        <img src={book.coverimage} />
-        {error && <p>{error}</p>}
-        {token && (
-          <button
-            onClick={() => tryReserveBook(book.id)}
-            disabled={!book.available}
-          >
-            Reserve Book
-          </button>
-        )}
-      </div>
-    )}
-  </>
-);
+  return (
+    <>
+      {book && (
+        <div>
+          <h1>{book.title}</h1>
+          <p>{book.author}</p>
+          <p>{book.description}</p>
+          <img src={book.coverimage} />
+          {error && <p>{error}</p>}
+          {token ? (
+            <button
+              onClick={() => tryReserveBook(book.id)}
+              disabled={!book.available}
+            >
+              Reserve Book
+            </button>
+          ) : (
+            <p>
+              Please <Link to="/login">login</Link> to reserve this book.
+            </p>
+          )}
+        </div>
+      )}
+    </>
+  );
 }
