@@ -21,7 +21,7 @@ export default function BookList() {
       <div className="book-grid">
         {/* switching to div and article for accessibility purposes */}
         {cardCatalog.map((book) => (
-          <article key={book.id}>
+          <article key={book.id} className="book-info">
             <Link to={`/books/${book.id}`}>Details</Link>
             <p>{book.title}</p>
             <p>{book.author}</p>

@@ -3,7 +3,7 @@ import { useParams, Link } from "react-router";
 import { getBook } from "../api/books";
 import { useAuth } from "../auth/AuthContext";
 import { reserveBook } from "../api/reservations";
-/** useParams is a hook that looks at the current url and hands back the dynamic parts., this is how *we will be able to identify which book we are on. That will display in the URL. And that is how *we will be able to navigate to a specific book rather than the entire list of activities.
+/** useParams is a hook that looks at the current url and hands back the dynamic parts., this is how *we will be able to identify which book we are on. That will display in the URL. And that is how *we will be able to navigate to a specific book rather than the entire list of activities. I want to come back and add redirect to login and display the reserved book again. 
  * */
 export default function BookPage() {
   const { id } = useParams();
