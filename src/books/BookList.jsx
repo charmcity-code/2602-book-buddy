@@ -19,7 +19,7 @@ export default function BookList() {
   // search bar state
   const [searchTerm, setSearchTerm] = useState("");
   // sorting hat!
-  const [sortBy, setsortBy] = useState();
+  const [sortBy, setSortBy] = useState();
   // confirm message
   const [showConfirm, setShowConfirm] = useState(false);
   // error state
@@ -81,79 +81,79 @@ export default function BookList() {
     return 0;
   });
   const cardCatalog = sortedBooks.slice((currentPage - 1) * 3, currentPage * 3);
-  return (
-    <div>
+return (
+  <div>
+    <div className="controls">
       <input
         type="text"
         placeholder="Search by title or author..."
         value={searchTerm}
         onChange={(e) => setSearchTerm(e.target.value)}
       />
-      {/* section to sort by author title and search */}
-      <select value={filterAvailable} onChange={(e) => setSortBy(e.target.value)}>
+      <select value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
         <option value="">Sort by...</option>
         <option value="title-az">Title A-Z</option>
         <option value="title-za">Title Z-A</option>
         <option value="author-az">Author A-Z</option>
         <option value="author-za">Author Z-A</option>
       </select>
-      {/* section to sort by reservation available or not*/}
-      <select
-        value={sortBy}
-        onChange={(e) => setFilterAvailable(e.target.value)}
-      >
+      <select value={filterAvailable} onChange={(e) => setFilterAvailable(e.target.value)}>
         <option value="all">All</option>
         <option value="available">Available Only</option>
         <option value="reserved">Reserved Only</option>
       </select>
-      <div className="book-grid">
-        {cardCatalog.map((book) => (
-          <article key={book.id} className="book-info">
-            <p>Title: {book.title}</p>
-            <p>Author: {book.author}</p>
-            <Link to={`/books/${book.id}`}>Details</Link>
-            <button
-              onClick={() => tryReserveBook(book.id)}
-              disabled={!book.available}
-            >
-              {book.available ? "Reserve Book" : "Currently Reserved"}
-            </button>
-            <img
-              src={book.coverimage}
-              alt={book.title}
-              onError={(e) => {
-                e.target.onerror = null;
-                e.target.src = "/bookCover.png";
-              }}
-            />
-          </article>
-        ))}
-      </div>
-
-      {showConfirm && (
-        <div className="confirm-popup">
-          <p>Are you sure you want to reserve this book?</p>
-          <button onClick={() => confirmReservation(selectedBook)}>
-            Confirm
-          </button>
-          <button onClick={() => setShowConfirm(false)}>Cancel</button>
-        </div>
-      )}
-
-      <div className="buttonCard">
-        <button
-          onClick={() => setCurrentPage(currentPage - 1)}
-          disabled={currentPage === 1}
-        >
-          Previous page
-        </button>
-        <button
-          onClick={() => setCurrentPage(currentPage + 1)}
-          disabled={currentPage * 3 >= books.length}
-        >
-          Next page
-        </button>
-      </div>
     </div>
-  );
+
+    <div className="book-grid">
+      {cardCatalog.map((book) => (
+        <article key={book.id} className="book-info">
+          <img
+            src={book.coverimage}
+            alt={book.title}
+            onError={(e) => {
+              e.target.onerror = null;
+              e.target.src = "/bookCover.png";
+            }}
+          />
+          <div className="book-details">
+            <h2>{book.title}</h2>
+            <p>{book.author}</p>
+            <div className="book-buttons">
+              <Link to={`/books/${book.id}`}>Details</Link>
+              <button
+                onClick={() => tryReserveBook(book.id)}
+                disabled={!book.available}
+              >
+                {book.available ? "Reserve Book" : "Currently Reserved"}
+              </button>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    {showConfirm && (
+      <div className="confirm-popup">
+        <p>Are you sure you want to reserve this book?</p>
+        <button onClick={() => confirmReservation(selectedBook)}>Confirm</button>
+        <button onClick={() => setShowConfirm(false)}>Cancel</button>
+      </div>
+    )}
+
+    <div className="buttonCard">
+      <button
+        onClick={() => setCurrentPage(currentPage - 1)}
+        disabled={currentPage === 1}
+      >
+        Previous page
+      </button>
+      <button
+        onClick={() => setCurrentPage(currentPage + 1)}
+        disabled={currentPage * 3 >= books.length}
+      >
+        Next page
+      </button>
+    </div>
+  </div>
+);
 }

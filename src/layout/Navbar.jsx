@@ -7,7 +7,7 @@ export default function Navbar() {
   const { token, logout } = useAuth();
   return (
     <header>
-      <p>Book Buddy</p>
+      <p>Lincoln's Library</p>
       <nav>
         <Link to="/">Books</Link>
         {token ? (
