@@ -1,0 +1,82 @@
+/* Lincoln's Library - Login Page
+   Forest cottage vibes - warm, cozy, accessible
+*/
+
+.login-container {
+  max-width: 500px;
+  margin: 3rem auto;
+  padding: 2rem;
+  background-color: #faf7f2;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.login-container h1 {
+  color: #2d5a27;
+  font-family: Georgia, serif;
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.login-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.login-container label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  color: #2c1810;
+  font-family: Georgia, serif;
+  font-size: 1rem;
+}
+
+.login-container input {
+  padding: 0.8rem 1rem;
+  border: 2px solid #7d9e77;
+  border-radius: 8px;
+  font-family: Georgia, serif;
+  font-size: 1rem;
+  background-color: #fff;
+  color: #2c1810;
+}
+
+.login-container input:focus {
+  outline: 3px solid #2d5a27;
+  border-color: #2d5a27;
+}
+
+.login-container button {
+  padding: 0.8rem;
+  background-color: #2d5a27;
+  color: #faf7f2;
+  border: none;
+  border-radius: 8px;
+  font-family: Georgia, serif;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  margin-top: 0.5rem;
+}
+
+.login-container button:hover {
+  background-color: #7d9e77;
+}
+
+.login-container p[role="alert"] {
+  color: red;
+  font-family: Georgia, serif;
+  text-align: center;
+}
+
+.login-container a {
+  display: block;
+  text-align: center;
+  margin-top: 1rem;
+  color: #2d5a27;
+  font-family: Georgia, serif;
+  font-weight: bold;
+}

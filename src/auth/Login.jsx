@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useAuth } from "./AuthContext";
 import { Link, useNavigate, useLocation } from "react-router";
+import "../design/Login.css";
 
 /** A form that allows users to log into an existing account. adding the location functionality to
  * grab where the user was at and redirect them BACK to where they were after login.
