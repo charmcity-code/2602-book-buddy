@@ -1,0 +1,116 @@
+/* Lincoln's Library - Account Page
+   Forest cottage vibes - warm, cozy, accessible
+*/
+
+.account-container {
+  max-width: 700px;
+  margin: 3rem auto;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Account info card */
+.account {
+  background-color: #faf7f2;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.account h1 {
+  color: #2d5a27;
+  font-family: Georgia, serif;
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.account ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.account li {
+  color: #2c1810;
+  font-family: Georgia, serif;
+  font-size: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #7d9e77;
+}
+
+/* Reservations card */
+.reservations {
+  background-color: #faf7f2;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.reservations h2 {
+  color: #2d5a27;
+  font-family: Georgia, serif;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.reservations li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid #7d9e77;
+  color: #2c1810;
+  font-family: Georgia, serif;
+  font-size: 1rem;
+  list-style: none;
+}
+
+.reservations button {
+  padding: 0.5rem 1rem;
+  background-color: #5c471e;
+  color: #faf7f2;
+  border: none;
+  border-radius: 8px;
+  font-family: Georgia, serif;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.reservations button:hover {
+  background-color: #2d5a27;
+}
+
+/* Not logged in message */
+.account-container a {
+  color: #2d5a27;
+  font-weight: bold;
+}
+
+
+.not-logged-in {
+  text-align: center;
+  font-family: Georgia, serif;
+  color: #2c1810;
+  font-size: 1.1rem;
+  margin-top: 2rem;
+}
+
+
+.reservations a {
+  padding: 0.5rem 1rem;
+  background-color: #125407;
+  color: #faf7f2;
+  border-radius: 8px;
+  text-decoration: none;
+  font-family: Georgia, serif;
+  font-size: 0.9rem;
+}
+
+.reservations a:hover {
+  background-color: #2d5a27;
+}

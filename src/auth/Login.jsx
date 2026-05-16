@@ -28,7 +28,7 @@ export default function Login() {
   };
 
   return (
-    <div>
+    <div className="login-container">
       <h1>Log in to your account</h1>
       <form action={tryLogin}>
         <label>

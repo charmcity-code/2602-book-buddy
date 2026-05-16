@@ -52,7 +52,7 @@ export default function Register() {
         {error && <p role="alert">{error}</p>}
       </form>
      <p>
-        Already have an account? <Link to="login">Login here.</Link></p>
+        Already have an account? <Link to="/login">Login here.</Link></p>
     </div>
   );
 }

@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
-import { useParams, Link, useNavigate, useLocation } from "react-router";
+import { useParams, useNavigate, useLocation } from "react-router";
 import { getBook } from "../api/books";
 import { useAuth } from "../auth/AuthContext";
 import { reserveBook } from "../api/reservations";
+import "../design/Details.css";
 /** useParams is a hook that looks at the current url and hands back the dynamic parts., this is how *we will be able to identify which book we are on. That will display in the URL. And that is how *we will be able to navigate to a specific book rather than the entire list of activities.
  * */
 export default function BookPage() {
@@ -37,13 +38,14 @@ export default function BookPage() {
   }, [id]);
 
   return (
-    <>
+    <div className="book-detail-container">
       {book && (
-        <div>
-          <h1>{book.title}</h1>
-          <p>{book.author}</p>
-          <p>{book.description}</p>
-          <img src={book.coverimage} />
+        <>
+          <img src={book.coverimage} alt={book.title}/>
+        <div className="book-detail-info">
+          <h1><strong>Title:</strong> {book.title}</h1>
+          <p><strong>Author:</strong> {book.author}</p>
+          <p><strong>Description: </strong>{book.description}</p>
           {error && <p>{error}</p>}
 {/*the button will be disabled if the book can't be reserved. but also show a message that it is currently reserved.  */}
           <button onClick={() => tryReserveBook(book.id)}
@@ -51,7 +53,9 @@ export default function BookPage() {
           {book.available ? "Reserve Book" : "Currently Reserved"}
           </button>
         </div>
+
+        </>
       )}
-    </>
+    </div>
   );
 }

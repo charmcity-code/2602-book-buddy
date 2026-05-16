@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import "./design/404.css";
 
 /** Error page for when user tries to access a page that is not found */
 export default function Error404() {

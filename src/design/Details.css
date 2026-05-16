@@ -1,0 +1,77 @@
+/* Lincoln's Library - Book Detail Page
+   Forest cottage vibes - warm, cozy, accessible
+*/
+
+.book-detail-container {
+  max-width: 700px;
+  margin: 3rem auto;
+  padding: 2rem;
+  background-color: #faf7f2;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: row;
+  gap: 2rem;
+}
+
+/* Cover image */
+.book-detail-container img {
+  width: 200px;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Text side */
+.book-detail-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+  flex: 1;
+}
+
+.book-detail-info h1 {
+  color: #2d5a27;
+  font-family: Georgia, serif;
+  font-size: 1.8rem;
+  margin: 0;
+}
+
+.book-detail-info p {
+  color: #2c1810;
+  font-family: Georgia, serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.book-detail-info button {
+  padding: 0.8rem 1.5rem;
+  background-color: #2d5a27;
+  color: #faf7f2;
+  border: none;
+  border-radius: 8px;
+  font-family: Georgia, serif;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  align-self: flex-start;
+  margin-top: 0.5rem;
+}
+
+.book-detail-info button:hover {
+  background-color: #7d9e77;
+}
+
+.book-detail-info button:disabled {
+  background-color: #c3c3c3;
+  color: #000000;
+  cursor: not-allowed;
+}
+
+.book-detail-info p[role="alert"] {
+  color: red;
+}
