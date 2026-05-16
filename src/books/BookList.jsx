@@ -1,12 +1,16 @@
 //component to show the base book page with all books
 import { useState, useEffect } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
+import { useAuth } from "../auth/AuthContext";
+import { reserveBook } from "../api/reservations";
 import { getBooks } from "../api/books";
 import "../design/BookList.css";
 
 export default function BookList() {
   /* Adding the functionality of spreading the pages across multiple pages to have a cleaner more accessible feel.
    */
+  const { token } = useAuth();
+  const navigate = useNavigate();
   const [books, setBooks] = useState([]);
   const [currentPage, setcurrentPage] = useState(1);
   useEffect(() => {
@@ -26,8 +30,16 @@ export default function BookList() {
             <p>Title: {book.title}</p>
             <p>Author: {book.author}</p>
             <Link to={`/books/${book.id}`}>Details</Link>
-            <img src={book.coverimage} alt={book.title} onError={(e) => e.target.src = './assets/bookCover.png'}/>
+            <img
+              src={book.coverimage}
+              alt={book.title}
+              onError={(e) => {
+                e.target.onerror = null;
+                e.target.src = "/bookCover.png";
+              }}
+            />
           </article>
+          
         ))}
       </div>
       <div className="buttonCard">
