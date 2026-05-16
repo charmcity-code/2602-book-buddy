@@ -15,9 +15,9 @@ export default function BookList() {
   // navigate link
   const navigate = useNavigate();
   //variable to hold the selected book for the confirm message
-  const [selectedBook, setselectedBook] = useState();
+  const [selectedBook, setSelectedBook] = useState();
   // search bar state
-  const [searchTerm, setsearchTerm] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
   // sorting hat!
   const [sortBy, setsortBy] = useState();
   // confirm message
@@ -27,7 +27,9 @@ export default function BookList() {
   // books state for array
   const [books, setBooks] = useState([]);
   // page flipping state
-  const [currentPage, setcurrentPage] = useState(1);
+  const [currentPage, setCurrentPage] = useState(1);
+  // filter available books
+  const [filterAvailable, setFilterAvailable] = useState("all");
 
   /* reacts location feature will enable me to do the redirect to login that I wanted. I had Claude teach me how to add this functionality. I am trying to incorporate more UX features. Exploring what is possible and stretching my brain a bit. ran into an issue with this reserve button logic I am trying to deal with. had to go back and add the book id to the reserve so when the redirect happens we actually get the right book.
    */
@@ -37,7 +39,7 @@ export default function BookList() {
       return;
     }
     setShowConfirm(true);
-    setselectedBook(bookId);
+    setSelectedBook(bookId);
   };
   const confirmReservation = async (bookId) => {
     try {
@@ -56,22 +58,54 @@ export default function BookList() {
   useEffect(() => {
     fetchBooks();
   }, []);
-  const filteredBooks = books.filter(
-    (book) =>
-      book.title.includes(searchTerm) || book.author.includes(searchTerm),
-  );
-  const cardCatalog = filteredBooks.slice(
-    (currentPage - 1) * 3,
-    currentPage * 3,
-  );
+{/*this has been a long few hours this morning going back and forth asking Claude how I can make this happen. I wanted to add the functionality to search for an     */}
+  const filteredBooks = books.filter((book) => {
+  const matchesSearch =
+    book.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    book.author.toLowerCase().includes(searchTerm.toLowerCase());
+
+  const matchesAvailability =
+    filterAvailable === "all" ||
+    (filterAvailable === "available" && book.available) ||
+    (filterAvailable === "reserved" && !book.available);
+
+  return matchesSearch && matchesAvailability;
+});
+  /* locale compare takes two strings alphabetically and comparees them. Like converting letters to integers. a negative number if a comes before b and positive if b comes before a and 0 if equal. Added for both author and title.
+   */
+  const sortedBooks = [...filteredBooks].sort((a, b) => {
+    if (sortBy === "title-az") return a.title.localeCompare(b.title);
+    if (sortBy === "title-za") return b.title.localeCompare(a.title);
+    if (sortBy === "author-az") return a.author.localeCompare(b.author);
+    if (sortBy === "author-za") return b.author.localeCompare(a.author);
+    return 0;
+  });
+  const cardCatalog = sortedBooks.slice((currentPage - 1) * 3, currentPage * 3);
   return (
     <div>
       <input
         type="text"
         placeholder="Search by title or author..."
         value={searchTerm}
-        onChange={(e) => setsearchTerm(e.target.value)}
+        onChange={(e) => setSearchTerm(e.target.value)}
       />
+      {/* section to sort by author title and search */}
+      <select value={filterAvailable} onChange={(e) => setSortBy(e.target.value)}>
+        <option value="">Sort by...</option>
+        <option value="title-az">Title A-Z</option>
+        <option value="title-za">Title Z-A</option>
+        <option value="author-az">Author A-Z</option>
+        <option value="author-za">Author Z-A</option>
+      </select>
+      {/* section to sort by reservation available or not*/}
+      <select
+        value={sortBy}
+        onChange={(e) => setFilterAvailable(e.target.value)}
+      >
+        <option value="all">All</option>
+        <option value="available">Available Only</option>
+        <option value="reserved">Reserved Only</option>
+      </select>
       <div className="book-grid">
         {cardCatalog.map((book) => (
           <article key={book.id} className="book-info">
@@ -108,13 +142,13 @@ export default function BookList() {
 
       <div className="buttonCard">
         <button
-          onClick={() => setcurrentPage(currentPage - 1)}
+          onClick={() => setCurrentPage(currentPage - 1)}
           disabled={currentPage === 1}
         >
           Previous page
         </button>
         <button
-          onClick={() => setcurrentPage(currentPage + 1)}
+          onClick={() => setCurrentPage(currentPage + 1)}
           disabled={currentPage * 3 >= books.length}
         >
           Next page
