@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router";
 import { getBooks } from "../api/books";
+import "../design/BookList.css";
 
 export default function BookList() {
   /* Adding the functionality of spreading the pages across multiple pages to have a cleaner more accessible feel.
@@ -22,10 +23,10 @@ export default function BookList() {
         {/* switching to div and article for accessibility purposes */}
         {cardCatalog.map((book) => (
           <article key={book.id} className="book-info">
+            <p>Title: {book.title}</p>
+            <p>Author: {book.author}</p>
             <Link to={`/books/${book.id}`}>Details</Link>
-            <p>{book.title}</p>
-            <p>{book.author}</p>
-            <img src={book.coverimage} alt={book.title} />
+            <img src={book.coverimage} alt={book.title} onError={(e) => e.target.src = './assets/bookCover.png'}/>
           </article>
         ))}
       </div>
