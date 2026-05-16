@@ -41,7 +41,11 @@ export default function BookPage() {
     <div className="book-detail-container">
       {book && (
         <>
-          <img src={book.coverimage} alt={book.title}/>
+          <img src={book.coverimage} alt={book.title}
+          onError={(e) => { e.target.onerror = null;
+            e.target.src = "/bookCover.png";
+          }}
+          />
         <div className="book-detail-info">
           <h1><strong>Title:</strong> {book.title}</h1>
           <p><strong>Author:</strong> {book.author}</p>
