@@ -116,8 +116,8 @@ return (
             }}
           />
           <div className="book-details">
-            <h2>{book.title}</h2>
-            <p>{book.author}</p>
+            <h2>Title: {book.title}</h2>
+            <p>Author: {book.author}</p>
             <div className="book-buttons">
               <Link to={`/books/${book.id}`}>Details</Link>
               <button

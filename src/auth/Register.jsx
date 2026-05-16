@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { useAuth } from "./AuthContext";
 import { Link, useNavigate } from "react-router";
+import "../design/Register.css";
 
 /** A form that allows users to register for a new account
- * useNavigate is not built into react - it comes from the react-router library. It is a hook that gives you the tool. When we say const navigate = useNavigate () we are saying use the navigation tool and put in a variable called navigate - then later when we say navigate("/boooks") we are using that same tool to go to that URL. I messed up at first by copying in the data from fitness tracker and I had to go back and fix the return stuff to include all the fields from the API. I am suprised first and last name arent required in the post to make a new account. 
+ * useNavigate is not built into react - it comes from the react-router library. It is a hook that gives you the tool. When we say const navigate = useNavigate () we are saying use the navigation tool and put in a variable called navigate - then later when we say navigate("/boooks") we are using that same tool to go to that URL. I messed up at first by copying in the data from fitness tracker and I had to go back and fix the return stuff to include all the fields from the API. I am suprised first and last name arent required in the post to make a new account.
 */
 export default function Register() {
   const { register } = useAuth();
