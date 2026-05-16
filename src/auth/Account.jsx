@@ -1,15 +1,23 @@
 import { useAuth } from "./AuthContext";
 import { Link } from "react-router";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { returnBook } from "../api/reservations";
 import "../design/Account.css";
 
 export default function Account() {
   const { token, data, account } = useAuth();
+  const [selectedReturn, setSelectedReturn] = useState(null);
+  const [showConfirm, setShowConfirm] = useState(false);
 
-  const tryReturnBook = async (reservationId) => {
+  const tryReturnBook = (reservationId) => {
+    setSelectedReturn(reservationId);
+    setShowConfirm(true);
+  };
+
+  const confirmReturn = async () => {
     try {
-      await returnBook(token, reservationId);
+      await returnBook(token, selectedReturn);
+      setShowConfirm(false);
       account();
     } catch (e) {
       console.error(e.message);
@@ -20,7 +28,6 @@ export default function Account() {
     account();
   }, [account]);
 
-  // If not logged in, show this
   if (!token) {
     return (
       <div className="account-container">
@@ -49,14 +56,24 @@ export default function Account() {
           <p>You have no reservations.</p>
         ) : (
           data.reservations.map((reservation) => (
-        <li key={reservation.id}>
-          {reservation.title}
-          <Link to={`/books/${reservation.bookid}`}>Details</Link>
-          <button onClick={() => tryReturnBook(reservation.id)}>Return Book</button>
-        </li>
+            <li key={reservation.id}>
+              {reservation.title}
+              <Link to={`/books/${reservation.bookid}`}>Details</Link>
+              <button onClick={() => tryReturnBook(reservation.id)}>
+                Return Book
+              </button>
+            </li>
           ))
         )}
       </div>
+
+      {showConfirm && (
+        <div className="confirm-popup">
+          <p>Are you sure you want to return this book?</p>
+          <button onClick={confirmReturn}>Confirm</button>
+          <button onClick={() => setShowConfirm(false)}>Cancel</button>
+        </div>
+      )}
     </div>
   );
 }
