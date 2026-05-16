@@ -29,7 +29,7 @@ export default function Register() {
   };
 
   return (
-    <div>
+    <div className="register-container">
       <h1>Register for an account</h1>
       <form action={tryRegister}>
         <label>
@@ -51,8 +51,8 @@ export default function Register() {
         <button>Register</button>
         {error && <p role="alert">{error}</p>}
       </form>
-     <p><Link to="login">Login</Link>
-        Already have an account? Log in here.</p>
+     <p>
+        Already have an account? <Link to="login">Login here.</Link></p>
     </div>
   );
 }
