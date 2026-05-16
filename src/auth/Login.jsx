@@ -1,9 +1,13 @@
 import { useState } from "react";
 import { useAuth } from "./AuthContext";
-import { Link, useNavigate } from "react-router";
+import { Link, useNavigate, useLocation } from "react-router";
 
-/** A form that allows users to log into an existing account. added navigate from router */
+/** A form that allows users to log into an existing account. adding the location functionality to
+ * grab where the user was at and redirect them BACK to where they were after login.
+ *
+ */
 export default function Login() {
+  const location = useLocation();
   const { login } = useAuth();
   const navigate = useNavigate();
 
@@ -16,7 +20,7 @@ export default function Login() {
     const password = formData.get("password");
     try {
       await login({ email, password });
-      navigate("/");
+      navigate(location.state?.from?.pathname || "/");
     } catch (e) {
       setError(e.message);
     }
