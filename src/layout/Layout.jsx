@@ -9,6 +9,11 @@ export default function Layout() {
     <>
       <Navbar />
       <main><Outlet /></main>
+      <img
+  src="/LincolnDrawing.png"
+  alt="Lincoln the library dog"
+  className="lincoln"
+   />
     </>
   );
 }
