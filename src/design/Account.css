@@ -60,6 +60,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 1rem;
   padding: 0.8rem 0;
   border-bottom: 1px solid #7d9e77;
   color: #2c1810;
