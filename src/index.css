@@ -4,6 +4,10 @@
   box-sizing: border-box;
 }
 
+main {
+  padding-right: 180px;
+}
+
 body {
   background-size: cover;
   background-position: center;

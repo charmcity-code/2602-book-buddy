@@ -45,9 +45,9 @@ export default function Account() {
     <div className="account-container">
       <div className="account">
         <h1>Account Information</h1>
-        <p>First Name: {data.firstname}</p>
-        <p>Last Name: {data.lastname}</p>
-        <p>Email: {data.email}</p>
+        <p><strong> First Name:</strong> {data.firstname}</p>
+        <p><strong> Last Name:</strong>  {data.lastname}</p>
+        <p><strong> Email:</strong>  {data.email}</p>
       </div>
       <div className="reservations">
   <h2>Your Reservations</h2>

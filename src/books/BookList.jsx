@@ -35,7 +35,7 @@ export default function BookList() {
    */
   const tryReserveBook = async (bookId) => {
     if (!token) {
-      navigate("/login", { state: { from: location } });
+      navigate("/login", { state: { from: { pathname: `/books/${bookId}` } } });
       return;
     }
     setShowConfirm(true);
@@ -117,7 +117,7 @@ return (
           />
           <div className="book-details">
             <h2>Title: {book.title}</h2>
-            <p>Author: {book.author}</p>
+            <p><strong>Author:</strong>  {book.author}</p>
             <div className="book-buttons">
               <Link to={`/books/${book.id}`}>Details</Link>
               <button
@@ -139,7 +139,7 @@ return (
         <button onClick={() => setShowConfirm(false)}>Cancel</button>
       </div>
     )}
-{/* pagination for prev and next page and used logic to say 3 books per page */} 
+{/* pagination for prev and next page and used logic to say 3 books per page */}
     <div className="buttonCard">
       <button
         onClick={() => setCurrentPage(currentPage - 1)}
