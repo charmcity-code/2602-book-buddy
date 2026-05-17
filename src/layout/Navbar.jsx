@@ -12,7 +12,7 @@ export default function Navbar() {
         <Link to="/">Books</Link>
         {token ? (
             <>
-            <Link to="account">Account</Link>
+            <Link to="/account">Account</Link>
             <a onClick={() => logout()}>Log out</a>
             </>
         ) : (

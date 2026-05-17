@@ -12,10 +12,12 @@ const API = import.meta.env.VITE_API;
 
 const AuthContext = createContext();
 
+// export tokens and data states
 export function AuthProvider({ children }) {
   const [token, setToken] = useState();
   const [data, setData] =useState();
 
+// call and function to register an account
   const register = async (credentials) => {
     const response = await fetch(API + "/users/register", {
       method: "POST",
@@ -29,6 +31,7 @@ export function AuthProvider({ children }) {
     setToken(result.token);
   };
 
+// call and function for login
   const login = async (credentials) => {
     const response = await fetch(API + "/users/login", {
       method: "POST",
@@ -41,6 +44,9 @@ export function AuthProvider({ children }) {
     }
     setToken(result.token);
   };
+
+  // call and function to display info on the account page
+
 
   const account = async () => {
     const response = await fetch(API + "/users/me", {
@@ -55,7 +61,14 @@ export function AuthProvider({ children }) {
     setData(result);
   };
 
-  const logout = () => setToken(null);
+  //set token to null on log out so info behind token doest stay present clear user data too 
+  const logout = () => {
+    setToken(null);
+    setData(null);
+  };
+
+
+//destructure
 
   const value = { token, register, login, logout, account, data };
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

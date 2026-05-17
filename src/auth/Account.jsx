@@ -8,12 +8,12 @@ export default function Account() {
   const { token, data, account } = useAuth();
   const [selectedReturn, setSelectedReturn] = useState(null);
   const [showConfirm, setShowConfirm] = useState(false);
-
+// for returning a book - pass in reservation id
   const tryReturnBook = (reservationId) => {
     setSelectedReturn(reservationId);
     setShowConfirm(true);
   };
-
+//confirmation use state to kick off the return on confirm
   const confirmReturn = async () => {
     try {
       await returnBook(token, selectedReturn);
@@ -23,7 +23,7 @@ export default function Account() {
       console.error(e.message);
     }
   };
-
+//use effect to check account
   useEffect(() => {
     account();
   }, [account]);
@@ -49,24 +49,28 @@ export default function Account() {
         <p>Last Name: {data.lastname}</p>
         <p>Email: {data.email}</p>
       </div>
-
       <div className="reservations">
-        <h2>Your Reservations</h2>
-        {data.reservations.length === 0 ? (
-          <p>You have no reservations.</p>
-        ) : (
-          data.reservations.map((reservation) => (
-            <li key={reservation.id}>
-              {reservation.title}
-              <Link to={`/books/${reservation.bookid}`}>Details</Link>
-              <button onClick={() => tryReturnBook(reservation.id)}>
-                Return Book
-              </button>
-            </li>
-          ))
-        )}
-      </div>
+  <h2>Your Reservations</h2>
+  {/* map over the reservations list with books that are reserved to this account.
+  I also wanted to add the details section so a person could remember more about
+  the book they have reserved in case they forgot */}
+  {data.reservations.length === 0 ? (
+    <p>You have no reservations.</p>
+  ) : (
+    data.reservations.map((reservation) => (
+      <li key={reservation.id}>
+        {reservation.title}
+        <Link to={`/books/${reservation.bookid}`}>Details</Link>
+        <button onClick={() => tryReturnBook(reservation.id)}>
+          Return Book
+        </button>
+      </li>
+    ))
+  )}
+</div>
 
+
+{/* on click of return confirmation pop up displays */}
       {showConfirm && (
         <div className="confirm-popup">
           <p>Are you sure you want to return this book?</p>
