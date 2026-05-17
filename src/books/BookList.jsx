@@ -131,7 +131,7 @@ return (
         </article>
       ))}
     </div>
-
+{/* confirmation button to reserve to help prevent accidental reservations */}
     {showConfirm && (
       <div className="confirm-popup">
         <p>Are you sure you want to reserve this book?</p>
@@ -139,7 +139,7 @@ return (
         <button onClick={() => setShowConfirm(false)}>Cancel</button>
       </div>
     )}
-
+{/* pagination for prev and next page and used logic to say 3 books per page */} 
     <div className="buttonCard">
       <button
         onClick={() => setCurrentPage(currentPage - 1)}

@@ -3,10 +3,9 @@ import { useAuth } from "./AuthContext";
 import { Link, useNavigate, useLocation } from "react-router";
 import "../design/Login.css";
 
-/** A form that allows users to log into an existing account. adding the location functionality to
- * grab where the user was at and redirect them BACK to where they were after login.
- *
- */
+/* A form that allows users to log into an existing account. adding the location functionality to grab where the user was at and redirect them BACK to where they were after login.
+*/
+
 export default function Login() {
   const location = useLocation();
   const { login } = useAuth();
@@ -14,9 +13,10 @@ export default function Login() {
 
   const [error, setError] = useState(null);
 
+// try log in and sync form data
   const tryLogin = async (formData) => {
     setError(null);
-
+//form variables
     const email = formData.get("email");
     const password = formData.get("password");
     try {

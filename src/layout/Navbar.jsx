@@ -1,8 +1,8 @@
 import { useAuth } from "../auth/AuthContext"
 import { Link } from "react-router";
 import "../design/Navbar.css";
-//This was SO annoying. getting the syntax right in the token section was //pain.
-/** Navbar with site navigation links */
+//This was SO annoying. getting the syntax right in the token section waspain.
+// Navbar with site navigation links
 export default function Navbar() {
   const { token, logout } = useAuth();
   return (
