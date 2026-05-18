@@ -49,7 +49,7 @@ export default function Account() {
 
   if (!token) {
     return (
-      <section className="panel">
+      <section>
         <h1>Account</h1>
         <p>Please log in or register to view your profile and reserved books.</p>
         <div className="actions">
@@ -64,26 +64,25 @@ export default function Account() {
 
   return (
     <section>
-      <h1>Account</h1>
+      <h1>Welcome, {account?.firstname || "reader"}!</h1>
       {error && <p role="alert">{error}</p>}
 
-      <div className="panel">
-        <h2>Profile</h2>
-        <p>{account?.firstname} {account?.lastname}</p>
-        <p>{account?.email}</p>
-      </div>
+      <p>Your email on file with us is {account?.email}.</p>
 
-      <h2>Reserved Books</h2>
+      <h2>Your reservations</h2>
       {reservations.length === 0 ? (
-        <p>You do not have any reserved books right now.</p>
+        <p>
+          You have not reserved any books yet. Browse our{" "}
+          <Link to="/books">catalog</Link>!
+        </p>
       ) : (
-        <ul className="book-grid">
+        <ul className="catalog-list">
           {reservations.map((book) => (
-            <li className="book-card" key={book.id}>
-              {book.coverimage && <img src={book.coverimage} alt={book.title} />}
-              <div>
+            <li className="catalog-book" key={book.id}>
+              <img src={book.coverimage} alt={`Cover image of ${book.title}`} />
+              <div className="catalog-book-info">
                 <h3>{book.title}</h3>
-                <p>{book.author}</p>
+                <p className="author">{book.author}</p>
                 <button onClick={() => handleReturn(book.id)}>Return Book</button>
               </div>
             </li>

@@ -7,7 +7,10 @@ export default function Navbar() {
 
   return (
     <header>
-      <Link className="brand" to="/">Book Buddy</Link>
+      <Link className="brand" to="/">
+        <img src="/books.png" alt="" />
+        <span>Book Buddy</span>
+      </Link>
       <nav>
         <Link to="/books">Books</Link>
         <Link to="/account">Account</Link>

@@ -43,15 +43,21 @@ export default function BookDetails() {
   return (
     <section className="book-detail">
       {book.coverimage && <img src={book.coverimage} alt={book.title} />}
-      <h1>{book.title}</h1>
-      <p>{book.author}</p>
-      <p>{book.description}</p>
+      <div className="book-detail-info">
+        <h1>{book.title}</h1>
+        <p>{book.author}</p>
+        <p>{book.description}</p>
 
-      {token && (
-        <button disabled={!book.available} onClick={handleReserve}>
-          {book.available ? "Reserve Book" : "Already Reserved"}
-        </button>
-      )}
+        {token && (
+          <button
+            className="reserve-button"
+            disabled={!book.available}
+            onClick={handleReserve}
+          >
+            {book.available ? "Reserve this book!" : "Book is already reserved."}
+          </button>
+        )}
+      </div>
     </section>
   );
 }
