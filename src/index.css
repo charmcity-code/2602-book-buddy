@@ -1,0 +1,288 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: sans-serif;
+  background-color: #f5f0e8;
+  color: #1a1410;
+}
+
+.navbar {
+  background-color: #1a1410;
+  padding: 1rem 2rem;
+  display: flex; /* puts children side by side */
+  justify-content: space-between; /* pushes logo left, links right */
+  align-items: center; /* vertically centers everything */
+}
+
+.navbar a {
+  color: #f5f0e8;
+  text-decoration: none; /* removes underline from links */
+  margin-left: 1rem;
+  font-size: 0.9rem;
+}
+
+.navbar a:hover {
+  color: #c8882a;
+}
+
+.navbar .logo {
+  color: #c8882a;
+  font-weight: bold;
+  font-size: 1.2rem;
+  text-decoration: none;
+}
+
+.logout-btn {
+  background: none;
+  border: 1px solid #c8882a;
+  color: #c8882a;
+  padding: 0.3rem 0.8rem;
+  border-radius: 4px;
+  cursor: pointer; /* shows the hand cursor on hover */
+  font-size: 0.85rem;
+  margin-left: 1rem;
+}
+
+.logout-btn:hover {
+  background: #c8882a;
+  color: #1a1410;
+}
+
+.page {
+  max-width: 1100px;
+  margin: 0 auto; /* centers the content horizontally */
+  padding: 2rem 1.5rem;
+}
+
+.books-grid {
+  display: grid;
+
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem; /* space between cards */
+  margin-top: 1.5rem;
+}
+
+/* One book card */
+.book-card {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden; /* clips the image to rounded corners */
+  cursor: pointer;
+  border: 1px solid #ddd;
+  transition: transform 0.2s; /* smooth animation on hover */
+}
+
+.book-card:hover {
+  transform: translateY(-4px); /* lifts the card slightly */
+}
+
+.book-card img {
+  width: 100%;
+  aspect-ratio: 2 / 3; /* keeps cover proportions correct */
+  object-fit: cover; /* fills the space without stretching */
+}
+
+.book-card-info {
+  padding: 0.75rem;
+}
+
+.book-card-info h3 {
+  font-size: 0.9rem;
+  margin-bottom: 0.2rem;
+}
+
+.book-card-info p {
+  font-size: 0.8rem;
+  color: #777;
+}
+
+/* Available / checked out badge */
+.badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 20px;
+  margin-top: 0.4rem;
+  font-weight: 500;
+}
+
+.badge-available {
+  background: #e8f5ee;
+  color: #2e7d5a;
+}
+
+.badge-unavailable {
+  background: #fdecea;
+  color: #b03a2e;
+}
+
+/* Form cards — used on Login and Register */
+.form-card {
+  max-width: 440px;
+  margin: 3rem auto;
+  background: white;
+  border-radius: 12px;
+  padding: 2.5rem;
+  border: 1px solid #ddd;
+}
+
+.form-card h2 {
+  margin-bottom: 0.4rem;
+}
+
+.form-card p {
+  color: #777;
+  font-size: 0.875rem;
+  margin-bottom: 1.5rem;
+}
+
+/* A single form field (label + input stacked) */
+.field {
+  display: flex;
+  flex-direction: column; /* stacks label on top of input */
+  gap: 0.3rem;
+  margin-bottom: 1rem;
+}
+
+.field label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #555;
+}
+
+.field input {
+  padding: 0.6rem 0.8rem;
+  border: 1.5px solid #ddd;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  outline: none; /* removes default browser focus ring */
+}
+
+.field input:focus {
+  border-color: #c8882a; /* amber border when clicked */
+}
+
+/* Buttons */
+.btn-primary {
+  background: #c8882a;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.4rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.btn-primary:hover {
+  background: #a06a18;
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-danger {
+  background: #b03a2e;
+  color: white;
+  border: none;
+  padding: 0.4rem 0.9rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.btn-danger:hover {
+  background: #8b2d23;
+}
+
+/* Error and success messages */
+.alert-error {
+  background: #fdecea;
+  color: #b03a2e;
+  padding: 0.7rem 1rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  margin-bottom: 1rem;
+  border: 1px solid #f5c6c3;
+}
+
+.alert-success {
+  background: #e8f5ee;
+  color: #2e7d5a;
+  padding: 0.7rem 1rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  margin-bottom: 1rem;
+}
+
+/* Search bar */
+.search-bar {
+  padding: 0.6rem 1rem;
+  border: 1.5px solid #ddd;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  width: 100%;
+  max-width: 360px;
+  outline: none;
+}
+
+.search-bar:focus {
+  border-color: #c8882a;
+}
+
+/* Account page header block */
+.account-header {
+  background: #1a1410;
+  color: #f5f0e8;
+  padding: 1.5rem 2rem;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+}
+
+.account-header h2 {
+  margin-bottom: 0.25rem;
+}
+
+.account-header p {
+  color: #c8c0b0;
+  font-size: 0.875rem;
+}
+
+/* Reservation item row */
+.reservation-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.reservation-item img {
+  width: 48px;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.reservation-item-info {
+  flex: 1; /* takes up remaining space */
+}
+
+.reservation-item-info strong {
+  display: block;
+  font-size: 0.9rem;
+}
+
+.reservation-item-info span {
+  font-size: 0.8rem;
+  color: #777;
+}
