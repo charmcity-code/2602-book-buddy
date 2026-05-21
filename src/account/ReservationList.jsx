@@ -18,7 +18,7 @@ export default function ReservationList() {
   }, []);
 
   return (
-    <ul id="reservations">
+    <ul>
       {reservations.map((reservation) => (
         <ReservationListItem
           key={reservation.id}
