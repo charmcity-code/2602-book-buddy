@@ -3,7 +3,7 @@ import { useAuth } from "./AuthContext";
 import { useNavigate, Link } from "react-router";
 
 export default function Login() {
-  const { login } = useAuth;
+  const { login } = useAuth();
   const navigate = useNavigate();
   const [error, setError] = useState(null);
 
@@ -12,7 +12,7 @@ export default function Login() {
     const password = formData.get("Password");
     try {
       await login({ email, password });
-      navigate("/books");
+      navigate("/");
     } catch (error) {
       setError(error.message);
     }

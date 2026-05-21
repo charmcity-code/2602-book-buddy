@@ -1,0 +1,45 @@
+#root {
+  max-width: 60ch;
+}
+
+#navbar {
+  display: flex;
+  gap: 1ch;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.25rem;
+  border-bottom: 2px solid #ddd;
+}
+
+#navbar nav {
+  display: flex;
+  gap: 1ch;
+}
+
+#navbar p {
+  font-weight: bolder;
+}
+
+#books {
+  display: grid;
+  list-style: none;
+}
+
+.book {
+  display: grid;
+  grid-template-columns: 10ch 1fr;
+  gap: 1ch;
+  background: #eee;
+  padding: 0.5rem;
+}
+
+.book figure {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 3ch;
+}
+
+img {
+  height: 6lh;
+}

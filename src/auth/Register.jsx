@@ -3,19 +3,19 @@ import { useAuth } from "./AuthContext";
 import { useNavigate, Link } from "react-router";
 
 export default function Register() {
-  const { register } = useAuth;
-  const [error, setError] = useState;
+  const { register } = useAuth();
+  const [error, setError] = useState(null);
   const navigate = useNavigate();
 
   const tryRegister = async (formData) => {
-    const firstName = formData.get("FirstName");
-    const lastName = formData.get("LastName");
+    const firstname = formData.get("FirstName");
+    const lastname = formData.get("LastName");
     const email = formData.get("Email");
     const password = formData.get("Password");
 
     try {
-      await register({ firstName, lastName, email, password });
-      navigate("/books");
+      await register({ firstname, lastname, email, password });
+      navigate("/");
     } catch (error) {
       setError(error.message);
     }
