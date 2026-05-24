@@ -1,4 +1,5 @@
-import { useQuery } from "./api/usQuery";
+import { Link } from "react-router";
+import useQuery from "./api/useQuery";
 
 export default function Books() {
   const { data: books, loading, error } = useQuery("/books", "books");
@@ -19,7 +20,9 @@ function Book({ book }) {
   return (
     <li>
       <img src={book.coverImage} alt={book.title} />
-      <h2>{book.title}</h2>
+      <Link to={`/books/${book.id}`}>
+        <h2>{book.title}</h2>
+      </Link>
       <p>{book.author}</p>
       <p>{book.description}</p>
     </li>
