@@ -1,12 +1,11 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 
 export default function BooksPage() {
   // state variable to hold array of books
-
   const [books, setBooks] = useState([]);
 
-  // useEffect to fetch the books as soon as this page loads
-
+  // useEffect to fetch books as soon as page loads
   useEffect(() => {
     async function fetchBooks() {
       try {
@@ -19,8 +18,6 @@ export default function BooksPage() {
           },
         );
         const result = await response.json();
-
-        // The new API returns the array directly, so we pass 'result' straight into state!
         setBooks(result);
       } catch (error) {
         console.error("Failed to fetch books:", error);
@@ -29,21 +26,35 @@ export default function BooksPage() {
     fetchBooks();
   }, []);
 
-  // empty dependecy array = run once
-
   return (
     <div className="books-container">
-      <h2>Available Books</h2>
-      <div className="books-list">
+      <h2 style={{ fontSize: "2rem", marginBottom: "1rem" }}>
+        Available Books
+      </h2>
+
+      <div className="books-grid">
         {books.map((book) => (
           <div key={book.id} className="book-card">
-            <h3>{book.title}</h3>
-            <p>Author: {book.author}</p>
-            <img
-              src={book.coverimage}
-              alt={book.title}
-              style={{ width: "100px" }}
-            />
+            <div>
+              <h3>{book.title}</h3>
+              <p>Author: {book.author}</p>
+              {book.coverimage && (
+                <img
+                  src={book.coverimage}
+                  alt={book.title}
+                  style={{
+                    width: "100%",
+                    height: "180px",
+                    objectFit: "contain",
+                    marginBottom: "1rem",
+                    borderRadius: "6px",
+                  }}
+                />
+              )}
+            </div>
+            <Link to={`/books/${book.id}`} className="view-details-btn">
+              View Details
+            </Link>
           </div>
         ))}
       </div>
