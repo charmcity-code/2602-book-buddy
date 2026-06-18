@@ -1,4 +1,4 @@
-const API = import.meta.env.VITE_API;
+const API = " https://fsa-book-buddy-b6e748d1380d.herokuapp.com/api";
 
 export async function getReservations() {
     try {
@@ -6,13 +6,14 @@ export async function getReservations() {
         const result = await response.json();
         return result;
     } catch (e) {
+        console.error(e);
         return [];
     }
 }
 
 export async function getReservation(id) {
     try {
-        const response = await fetch(API = "/reservations/" + id);
+        const response = await fetch(API + "/reservations/" + id);
         const result = await response.json();
         return result;
     } catch (e) {

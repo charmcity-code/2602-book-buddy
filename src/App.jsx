@@ -1,6 +1,6 @@
 import Layout from "./layout/Layout.jsx";
 import Register from "./auth/Register";
-import Login from "./auth/login";
+import Login from "./auth/Login";
 import BookList from "./books/BookList";
 import BookDetails from "./books/BookDetails"
 import Account from "./auth/Account";

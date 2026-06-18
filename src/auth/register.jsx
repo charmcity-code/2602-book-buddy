@@ -29,9 +29,11 @@ export default function Register() {
         <form action={tryRegister}>
             <label>
                 name
+                <input type="text" name="name" required />
             </label>
             <label>
                 email
+                <input type="email" name="email" required />
             </label>
             <label>
                 password
